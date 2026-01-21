@@ -1,0 +1,52 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Sprint",
+    "description": "A time-boxed period to complete a set of tasks derived from a Locked Use Case.",
+    "type": "object",
+    "required": [
+        "id",
+        "use_case_id",
+        "sprint_goal",
+        "start_date",
+        "end_date",
+        "status"
+    ],
+    "properties": {
+        "id": {
+            "type": "string",
+            "description": "Unique identifier (e.g., SP-001)"
+        },
+        "use_case_id": {
+            "type": "string",
+            "description": "Reference to the Parent Locked Use Case."
+        },
+        "sprint_goal": {
+            "type": "string",
+            "description": "The specific objective of this sprint."
+        },
+        "start_date": {
+            "type": "string",
+            "format": "date"
+        },
+        "end_date": {
+            "type": "string",
+            "format": "date"
+        },
+        "tasks": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "List of Task IDs included in this sprint."
+        },
+        "status": {
+            "type": "string",
+            "enum": [
+                "PLANNING",
+                "ACTIVE",
+                "REVIEW",
+                "CLOSED"
+            ]
+        }
+    }
+}

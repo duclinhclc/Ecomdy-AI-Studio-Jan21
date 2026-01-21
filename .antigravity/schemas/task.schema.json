@@ -1,0 +1,76 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Task",
+    "description": "An atomic unit of work assigned to a specific Agent.",
+    "type": "object",
+    "required": [
+        "id",
+        "sprint_id",
+        "assignee_role",
+        "title",
+        "status"
+    ],
+    "properties": {
+        "id": {
+            "type": "string",
+            "description": "Unique identifier (e.g., T-101)"
+        },
+        "sprint_id": {
+            "type": "string",
+            "description": "Reference to the Sprint."
+        },
+        "parent_use_case_id": {
+            "type": "string",
+            "description": "Reference to the Use Case for traceability."
+        },
+        "assignee_role": {
+            "type": "string",
+            "enum": [
+                "PRODUCT_OWNER",
+                "ARCHITECT",
+                "TECH_LEAD",
+                "BACKEND_DEV",
+                "FRONTEND_DEV",
+                "QA_ENGINEER",
+                "UX_DESIGNER",
+                "UI_DESIGNER",
+                "TECH_WRITER"
+            ],
+            "description": " The specific agent role responsible for this task."
+        },
+        "title": {
+            "type": "string"
+        },
+        "description": {
+            "type": "string"
+        },
+        "input_artifacts": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "Paths or IDs of artifacts the agent needs to read."
+        },
+        "output_artifact_schema": {
+            "type": "string",
+            "description": "The JSON schema that the output must validate against."
+        },
+        "status": {
+            "type": "string",
+            "enum": [
+                "PENDING",
+                "IN_PROGRESS",
+                "REVIEW_WAITING",
+                "DONE",
+                "BLOCKED"
+            ]
+        },
+        "dependencies": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "IDs of tasks that must be DONE before this one starts."
+        }
+    }
+}

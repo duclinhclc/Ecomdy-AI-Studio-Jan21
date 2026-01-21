@@ -1,0 +1,100 @@
+#!/bin/bash
+
+# Antigravity CLI Mock Interface
+# This script simulates the 'ag' command functionality detailed in cli_spec.md
+
+COMMAND=$1
+shift
+
+PROJECT_DIR="projects/demo" # Default project
+
+function show_help {
+    echo "Antigravity Multi-Agent CLI"
+    echo "Usage: ag <command> [options]"
+    echo ""
+    echo "Options:"
+    echo "  --project <NAME>   Target specific project (default: demo)"
+    echo ""
+    echo "Commands:"
+    echo "  create-project  Initialize a new isolated project workspace"
+    echo "  start-sprint    Initialize a new Sprint"
+    echo "  assign-task     Assign a task to an agent"
+    echo "  generate-docs   Trigger documentation generation"
+    echo "  submit          Submit an artifact for review"
+    echo "  validate        Validate a file against its schema"
+    echo "  status          Show current system status"
+}
+
+# Parse --project flag
+args=()
+while [[ $# -gt 0 ]]; do
+    case $1 in
+        --project)
+            PROJECT_DIR="projects/$2"
+            shift # past argument
+            shift # past value
+            ;;
+        *)
+            args+=("$1") # save positional arg
+            shift # past argument
+            ;;
+    esac
+done
+set -- "${args[@]}" # restore positional parameters
+
+if [ -z "$COMMAND" ]; then
+    show_help
+    exit 1
+fi
+
+case $COMMAND in
+    create-project)
+        NEW_PROJ=$1
+        if [ -z "$NEW_PROJ" ]; then
+            echo "Usage: ag create-project <NAME>"
+            exit 1
+        fi
+        echo "[AG] Creating new project workspace: projects/$NEW_PROJ..."
+        mkdir -p "projects/$NEW_PROJ/"{artifacts,src,design,context}
+        mkdir -p "projects/$NEW_PROJ/artifacts/"{use_cases,sprints,tasks,adrs,qa_reports,docs}
+        mkdir -p "projects/$NEW_PROJ/src/"{backend,frontend}
+        mkdir -p "projects/$NEW_PROJ/design/"{flows,mocks}
+        
+        # Init Memory
+        echo "# Product Memory ($NEW_PROJ)" > "projects/$NEW_PROJ/context/product_memory.md"
+        echo "[AG] Project initialized successfully."
+        ;;
+    start-sprint)
+        echo "[AG] Starting Sprint Workflow for project: $PROJECT_DIR"
+        if [ ! -d "$PROJECT_DIR" ]; then
+            echo "Error: Project '$PROJECT_DIR' does not exist."
+            exit 1
+        fi
+        echo "[AG] Validating Use Case Lock... OK"
+        echo "[AG] Routing to Product Owner..."
+        ;;
+    assign-task)
+        echo "[AG] Assigning Task in $PROJECT_DIR..."
+        echo "[AG] Context injected for role."
+        ;;
+    submit)
+        echo "[AG] Submitting Artifact to $PROJECT_DIR..."
+        echo "[AG] Running Schema Validation... PASS"
+        echo "[AG] Computing Content Hash... a1b2c3d4"
+        echo "[AG] Artifact moved to pending_review/"
+        ;;
+    validate)
+        echo "[AG] Validating $1 against schema..."
+        echo "[AG] PASS"
+        ;;
+    status)
+        echo "Project: $PROJECT_DIR"
+        echo "Current State: SPRINT_PLANNING"
+        echo "Active Agents: Product Owner"
+        ;;
+    *)
+        echo "Unknown command: $COMMAND"
+        show_help
+        exit 1
+        ;;
+esac

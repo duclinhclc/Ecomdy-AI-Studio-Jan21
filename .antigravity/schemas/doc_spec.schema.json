@@ -1,0 +1,50 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Documentation Specification",
+    "description": "Validation schema for Technical Writer outputs.",
+    "type": "object",
+    "required": [
+        "id",
+        "type",
+        "title",
+        "content",
+        "target_audience"
+    ],
+    "properties": {
+        "id": {
+            "type": "string",
+            "pattern": "^DOC-\\d+$"
+        },
+        "type": {
+            "type": "string",
+            "enum": [
+                "USER_MANUAL",
+                "API_DOCS",
+                "RELEASE_NOTES",
+                "README"
+            ]
+        },
+        "title": {
+            "type": "string"
+        },
+        "target_audience": {
+            "type": "string",
+            "enum": [
+                "END_USER",
+                "DEVELOPER",
+                "ADMIN"
+            ]
+        },
+        "related_sprint_id": {
+            "type": "string"
+        },
+        "content": {
+            "type": "string",
+            "description": "Markdown content or link to generated site."
+        },
+        "format": {
+            "type": "string",
+            "default": "markdown"
+        }
+    }
+}

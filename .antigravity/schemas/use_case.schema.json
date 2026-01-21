@@ -1,0 +1,109 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "Use Case",
+    "description": "The immutable definition of a feature or requirement. Owned by the Project Owner.",
+    "type": "object",
+    "required": [
+        "id",
+        "title",
+        "version",
+        "actors",
+        "main_flow",
+        "status"
+    ],
+    "properties": {
+        "id": {
+            "type": "string",
+            "description": "Unique identifier (e.g., UC-001)"
+        },
+        "version": {
+            "type": "integer",
+            "description": "Version number. Increments on major updates before locking."
+        },
+        "title": {
+            "type": "string",
+            "description": "The name of the use case."
+        },
+        "description": {
+            "type": "string",
+            "description": "High-level summary."
+        },
+        "actors": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "List of users or systems involved."
+        },
+        "preconditions": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "postconditions": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "main_flow": {
+            "type": "array",
+            "items": {
+                "type": "string",
+                "description": "Step-by-step description of the happy path."
+            }
+        },
+        "alternative_flows": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "steps": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            }
+        },
+        "business_rules": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            }
+        },
+        "status": {
+            "type": "string",
+            "enum": [
+                "DRAFT",
+                "REVIEW",
+                "LOCKED"
+            ],
+            "description": "Must be LOCKED before a Sprint can encompass this Use Case."
+        },
+        "metadata": {
+            "type": "object",
+            "properties": {
+                "author": {
+                    "type": "string"
+                },
+                "created_at": {
+                    "type": "string",
+                    "format": "date-time"
+                },
+                "locked_at": {
+                    "type": "string",
+                    "format": "date-time"
+                },
+                "content_hash": {
+                    "type": "string"
+                }
+            }
+        }
+    }
+}

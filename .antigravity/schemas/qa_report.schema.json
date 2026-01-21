@@ -1,0 +1,74 @@
+{
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "title": "QA Report",
+    "description": "A report detailing the results of testing efforts.",
+    "type": "object",
+    "required": [
+        "id",
+        "sprint_id",
+        "status",
+        "test_cases"
+    ],
+    "properties": {
+        "id": {
+            "type": "string",
+            "pattern": "^QAR-\\d+$"
+        },
+        "task_id": {
+            "type": "string",
+            "description": "The Task ID associated with the features being tested."
+        },
+        "sprint_id": {
+            "type": "string"
+        },
+        "status": {
+            "type": "string",
+            "enum": [
+                "PASS",
+                "FAIL",
+                "PASS_WITH_WARNINGS"
+            ],
+            "description": "The overall status of the quality gate."
+        },
+        "summary": {
+            "type": "string"
+        },
+        "test_cases": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "description",
+                    "result"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "string"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "result": {
+                        "type": "string",
+                        "enum": [
+                            "PASS",
+                            "FAIL",
+                            "SKIPPED"
+                        ]
+                    },
+                    "logs": {
+                        "type": "string"
+                    }
+                }
+            }
+        },
+        "bugs_found": {
+            "type": "array",
+            "items": {
+                "type": "string"
+            },
+            "description": "List of Bug Ticket IDs created."
+        }
+    }
+}
